@@ -24,6 +24,30 @@
           "value": "该同余式表明第二次复合迭代逐项模 8 后只有有限个非零系数。三次项的余数确定了消失的精确起点。"
         }
       },
+      "review": {
+        "boundary_cases": "Goyal §1.2, p. 2, and Corollary 3.2, p. 7, give residues 0, 1, 2, 4 at degrees 0 through 3 of the second iterate. The degree-three residue excludes extending the vanishing to n = 3. The condition starts at degree four.",
+        "correspondence": {
+          "conclusion": "For every natural n with 3 < n, 8 divides the integer coefficient of X^n in A composed with A. Since n > 3, the manuscript’s integer range is precisely this same set of degrees.",
+          "correspondence": "Coefficientwise reduction to ZMod 8 is exactly integer divisibility by 8. The variable-series formulation is equivalent to the source’s canonical-series formulation by Lemma 4.1 and the forced linear coefficient.",
+          "definitions": "Lean uses PowerSeries ℤ and ordinary coeff. The zeroth iterate is X, and each successor substitutes A into the preceding iterate. A has zero constant coefficient, so the substitutions are defined, and the two factors in (1.a) are multiplied in the power series ring.",
+          "hypotheses": "A is a formal power series over the integers with constant term zero and satisfies A = X + (A iterated four times) times (A iterated five times). These are the series and fixed-point equation of the source. A linear coefficient of one follows from the equation because both iterates have zero constant coefficient.",
+          "reviewer": "site-review-oYQpqnjdnOv99B5cLcRkxs-ao9uCgkbWGaHUC2KZ5AQ",
+          "scope": "The target is the original second clause for this one fixed-point equation modulo 8. The distinct sixth clause has the same cutoff but concerns the sixth iterate. The original first clause has the block 1, 1, 5, 5 from n = 1 and fails at n = 3, where a(3) = 9. Goyal §1.2 identifies that failure. Official revision #13 changes the first clause’s start to n = 2, as proved in Corollary 3.2.",
+          "source_statement": "OEIS A396798 revision #3 (Paul D. Hanna, 16 June 2026), second COMMENTS clause: “Conjecture: [x^n] A^2(x) == 0 (mod 8) for n > 3.” The second clause is unchanged at internal revision #19. Its series, ordinary coefficient convention and compositional iterates are given by %N and %F (1.a) and its introduction."
+        },
+        "dependencies": "Mathlib formal substitution and coefficient extraction express the source. Goyal Corollary 3.2 with r = 4 and k = 2, and §4.4, give 2^(n−1) modulo 8 for n ≥ 2. The correction term in the corollary is zero because k is even. The local proof candidate uses the fixed TrureTuring canonical series and its third- and fifth-iterate residue theorems.",
+        "domains": "A is in ℤ[[X]]. The iterate number and degree are natural numbers. The coefficients and divisor in the Lean conclusion are integers.",
+        "evidence": {
+          "audit_sha256": "7dab56ba82e49fe5467652b7162559a092bfd7a0c9706c1b3046bc24b073bf8b",
+          "owner_pull_request": 1,
+          "proposal_sha256": "36fde0ed73503caf60452f949a7528c0153e0c41dcf9115379a7a18718bc5404"
+        },
+        "nonvacuity": "Goyal Lemma 4.1, p. 8, proves existence and uniqueness of the normalized integral solution by coefficient recursion. For a zero-constant-term solution of (1.a), its linear coefficient is one, so every series in the target is that same normalized solution.",
+        "preparer": "site-publication-a8d9ef310a6f045638a6f0b0d23ca63f5e77b53d",
+        "reviewer": "site-review-oYQpqnjdnOv99B5cLcRkxs-ao9uCgkbWGaHUC2KZ5AQ",
+        "source_sha256": "20f7c8bf7e772ce2b1b139be0276ab78bca69765695bf5a494bc0cbd481eb0a6",
+        "target_digest": "d4b23169eb4a3b85af08f281fd6fb2493856fc23e76a25754683a7df28ae6a47"
+      },
       "source": {
         "authors": [
           "Paul D. Hanna"
@@ -34,7 +58,7 @@
         "revision": "a8d9ef310a6f045638a6f0b0d23ca63f5e77b53d",
         "sha256": "20f7c8bf7e772ce2b1b139be0276ab78bca69765695bf5a494bc0cbd481eb0a6"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "d4b23169eb4a3b85af08f281fd6fb2493856fc23e76a25754683a7df28ae6a47"
     }
   }
