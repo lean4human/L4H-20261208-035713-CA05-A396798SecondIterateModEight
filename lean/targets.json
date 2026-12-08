@@ -9,5 +9,33 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261208-035713-CA05-A396798SecondIterateModEight",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Prove that for every integer $n>3$, the coefficient of $X^n$ in the second compositional iterate $A^{\\circ 2}=A\\circ A$ is divisible by $8$.",
+          "title": "OEIS A396798 Second Compositional Iterate Modulo 8",
+          "value": "The congruence shows that the second compositional iterate has finite support after coefficientwise reduction modulo 8. The degree-three residue determines the sharp cutoff."
+        },
+        "zh": {
+          "statement": "证明对每个整数 $n>3$，第二次复合迭代 $A^{\\circ 2}=A\\circ A$ 中 $X^n$ 的系数均可被 $8$ 整除。",
+          "title": "OEIS A396798 第二次复合迭代的模 8 消失猜想",
+          "value": "该同余式表明第二次复合迭代逐项模 8 后只有有限个非零系数。三次项的余数确定了消失的精确起点。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Paul D. Hanna"
+        ],
+        "locator": "OEIS A396798, revision 19, second %C conjecture. See also %N, the %F introduction and formula (1.a).",
+        "path": "README.md",
+        "prior_credit": "Paul D. Hanna posed this conjecture in 2026. Dev D. Goyal’s October 2026 preprint gives a written proof in Corollary 3.2 and §4.4. The preprint credits ChatGPT (OpenAI) with finding that proof and writing the project’s Lean formalization, and Claude Opus 5.5 with checking the work and revising the paper. The pinned TrureTuring revision supplies the source series and results for neighboring iterates. The Lean4Human candidate derives the second-iterate congruence from the third and fifth residue theorems.",
+        "revision": "a8d9ef310a6f045638a6f0b0d23ca63f5e77b53d",
+        "sha256": "20f7c8bf7e772ce2b1b139be0276ab78bca69765695bf5a494bc0cbd481eb0a6"
+      },
+      "state": "preparing",
+      "target_digest": "d4b23169eb4a3b85af08f281fd6fb2493856fc23e76a25754683a7df28ae6a47"
+    }
+  }
 }
