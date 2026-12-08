@@ -1,0 +1,87 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $A\\in\\mathbb{Z}[[X]]$ be the zero-constant-term ordinary formal power series satisfying\n$$A=X+A^{\\circ 4}\\cdot A^{\\circ 5}.$$",
+      "id": "integral-series-fixed-point",
+      "lean_fragment": "∀ (A : PowerSeries ℤ), constantCoeff A = 0 →\n    A = X + a396798Iterate A 4 * a396798Iterate A 5 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Define $A^{\\circ 0}=X$ and $A^{\\circ(k+1)}=A^{\\circ k}\\circ A$ for $k\\ge 0$. Here $\\circ$ denotes formal substitution, and the dot is the ordinary product of formal power series.",
+      "id": "compositional-iteration",
+      "lean_fragment": "  | 0 => X\n  | k + 1 => (a396798Iterate A k).subst A",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that for every integer $n>3$, the coefficient of $X^n$ in the second compositional iterate $A^{\\circ 2}=A\\circ A$ is divisible by $8$.",
+      "id": "second-iterate-tail",
+      "lean_fragment": "∀ n : ℕ, 3 < n → (8 : ℤ) ∣ coeff n (a396798Iterate A 2)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-a8d9ef310a6f045638a6f0b0d23ca63f5e77b53d",
+  "reading": {
+    "en": {
+      "contribution": "The target formalizes Hanna’s second coefficient congruence for every degree n > 3 of the second compositional iterate. Goyal’s Corollary 3.2 proves it for the same uniquely defined integral series.",
+      "credit": "Paul D. Hanna posed the second conjecture. Dev D. Goyal directed and is responsible for the October 2026 preprint, which credits ChatGPT (OpenAI) with finding the proof and writing the Lean formalization and first draft, and Claude Opus 5.5 with checking and revising the work. The TrureTuring results are dependencies of the separate Lean4Human proof candidate.",
+      "motivation": "The self-referential generating series has an explicitly bounded second iterate after coefficientwise reduction modulo 8. Its cubic coefficient gives the sharp cutoff.",
+      "statement": "Prove that for every integer $n>3$, the coefficient of $X^n$ in the second compositional iterate $A^{\\circ 2}=A\\circ A$ is divisible by $8$.",
+      "title": "OEIS A396798 Second Compositional Iterate Modulo 8"
+    },
+    "zh": {
+      "contribution": "Lean 陈述 Hanna 第二条猜想，要求第二次复合迭代中每个次数 n > 3 的系数均可被 8 整除。Goyal 推论 3.2 证明了同一个由方程唯一确定的整系数级数的结论。",
+      "credit": "Paul D. Hanna 提出猜想。Dev D. Goyal 主持并对 2026 年 10 月预印本负责。手稿注明 ChatGPT（OpenAI）给出证明、Lean 形式化和初稿，Claude Opus 5.5 复核并修订文稿。固定 TrureTuring 提交提供本地 Lean4Human 证明所用的相邻迭代定理。",
+      "motivation": "自指生成级数的第二次复合迭代逐项模 8 后只有有限个非零系数，三次项的余数确定消失的起点。",
+      "statement": "证明对每个整数 $n>3$，第二次复合迭代 $A^{\\circ 2}=A\\circ A$ 中 $X^n$ 的系数均可被 $8$ 整除。",
+      "title": "OEIS A396798 第二次复合迭代的模 8 消失猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-035713-CA05-A396798SecondIterateModEight",
+  "review_scope": {
+    "boundary_cases": "Goyal §1.2, p. 2, and Corollary 3.2, p. 7, give residues 0, 1, 2, 4 at degrees 0 through 3 of the second iterate. The degree-three residue excludes extending the vanishing to n = 3. The condition starts at degree four.",
+    "correspondence": {
+      "conclusion": "For every natural n with 3 < n, 8 divides the integer coefficient of X^n in A composed with A. Since n > 3, the manuscript’s integer range is precisely this same set of degrees.",
+      "correspondence": "Coefficientwise reduction to ZMod 8 is exactly integer divisibility by 8. The variable-series formulation is equivalent to the source’s canonical-series formulation by Lemma 4.1 and the forced linear coefficient.",
+      "definitions": "Lean uses PowerSeries ℤ and ordinary coeff. The zeroth iterate is X, and each successor substitutes A into the preceding iterate. A has zero constant coefficient, so the substitutions are defined, and the two factors in (1.a) are multiplied in the power series ring.",
+      "hypotheses": "A is a formal power series over the integers with constant term zero and satisfies A = X + (A iterated four times) times (A iterated five times). These are the series and fixed-point equation of the source. A linear coefficient of one follows from the equation because both iterates have zero constant coefficient.",
+      "reviewer": "site-review-oYQpqnjdnOv99B5cLcRkxs-ao9uCgkbWGaHUC2KZ5AQ",
+      "scope": "The target is the original second clause for this one fixed-point equation modulo 8. The distinct sixth clause has the same cutoff but concerns the sixth iterate. The original first clause has the block 1, 1, 5, 5 from n = 1 and fails at n = 3, where a(3) = 9. Goyal §1.2 identifies that failure. Official revision #13 changes the first clause’s start to n = 2, as proved in Corollary 3.2.",
+      "source_statement": "OEIS A396798 revision #3 (Paul D. Hanna, 16 June 2026), second COMMENTS clause: “Conjecture: [x^n] A^2(x) == 0 (mod 8) for n > 3.” The second clause is unchanged at internal revision #19. Its series, ordinary coefficient convention and compositional iterates are given by %N and %F (1.a) and its introduction."
+    },
+    "dependencies": "Mathlib formal substitution and coefficient extraction express the source. Goyal Corollary 3.2 with r = 4 and k = 2, and §4.4, give 2^(n−1) modulo 8 for n ≥ 2. The correction term in the corollary is zero because k is even. The local proof candidate uses the fixed TrureTuring canonical series and its third- and fifth-iterate residue theorems.",
+    "domains": "A is in ℤ[[X]]. The iterate number and degree are natural numbers. The coefficients and divisor in the Lean conclusion are integers.",
+    "nonvacuity": "Goyal Lemma 4.1, p. 8, proves existence and uniqueness of the normalized integral solution by coefficient recursion. For a zero-constant-term solution of (1.a), its linear coefficient is one, so every series in the target is that same normalized solution.",
+    "preparer": "site-publication-a8d9ef310a6f045638a6f0b0d23ca63f5e77b53d",
+    "reviewer": "site-review-oYQpqnjdnOv99B5cLcRkxs-ao9uCgkbWGaHUC2KZ5AQ",
+    "source_sha256": "20f7c8bf7e772ce2b1b139be0276ab78bca69765695bf5a494bc0cbd481eb0a6",
+    "target_digest": "d4b23169eb4a3b85af08f281fd6fb2493856fc23e76a25754683a7df28ae6a47"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul D. Hanna"
+    ],
+    "locator": "OEIS A396798, revision 19, second %C conjecture. See also %N, the %F introduction and formula (1.a).",
+    "path": "README.md",
+    "prior_credit": "Paul D. Hanna posed this conjecture in 2026. Dev D. Goyal’s October 2026 preprint gives a written proof in Corollary 3.2 and §4.4. The preprint credits ChatGPT (OpenAI) with finding that proof and writing the project’s Lean formalization, and Claude Opus 5.5 with checking the work and revising the paper. The pinned TrureTuring revision supplies the source series and results for neighboring iterates. The Lean4Human candidate derives the second-iterate congruence from the third and fifth residue theorems.",
+    "revision": "a8d9ef310a6f045638a6f0b0d23ca63f5e77b53d",
+    "sha256": "20f7c8bf7e772ce2b1b139be0276ab78bca69765695bf5a494bc0cbd481eb0a6"
+  },
+  "source_digest": "20f7c8bf7e772ce2b1b139be0276ab78bca69765695bf5a494bc0cbd481eb0a6",
+  "sources": {
+    "README.md": {
+      "sha256": "20f7c8bf7e772ce2b1b139be0276ab78bca69765695bf5a494bc0cbd481eb0a6"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.RingTheory.PowerSeries.Substitution\n\nopen PowerSeries\n\n/-- Iteration by formal substitution, starting with the identity series X. -/\nnoncomputable def a396798Iterate (A : PowerSeries ℤ) : ℕ → PowerSeries ℤ\n  | 0 => X\n  | k + 1 => (a396798Iterate A k).subst A\n\n/-- Hanna's second conjecture for OEIS A396798. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (A : PowerSeries ℤ), constantCoeff A = 0 →\n    A = X + a396798Iterate A 4 * a396798Iterate A 5 →\n    ∀ n : ℕ, 3 < n → (8 : ℤ) ∣ coeff n (a396798Iterate A 2)\n",
+    "state": "preparing",
+    "target_digest": "d4b23169eb4a3b85af08f281fd6fb2493856fc23e76a25754683a7df28ae6a47"
+  },
+  "target_id": "proposition"
+}
